@@ -1,4 +1,5 @@
-
+import Player from "../entities/Player";
+import HealthSystem from "../systems/HealthSystem";
 import Phaser from "phaser";
 
 export default class JungleScene extends Phaser.Scene {
@@ -19,12 +20,26 @@ export default class JungleScene extends Phaser.Scene {
     this.createDecorations();
     this.createPlatforms();
     this.createSnakeEnemies();
-
-        this.cameras.main.setBounds(0, 0, this.worldWidth, 720);
-        this.cameras.main.setBackgroundColor("#173b2b");
+    this.player = new Player(this, 100, 620);
+    this.physics.add.collider(this.player, this.platforms);
+    this.healthSystem = new HealthSystem();
+    this.snakeHitCooldown = false;
+    this.snakes.forEach((snake) => {
+        this.physics.add.overlap(
+            this.player,
+            snake,
+            this.handleSnakeCollision,
+            undefined,
+            this
+        );
+    });
+    this.cameras.main.setBounds(0, 0, this.worldWidth, 720);
+    this.cameras.main.startFollow(this.player);
+    this.cameras.main.setBackgroundColor("#173b2b");
 
     }
         update() {
+        this.player?.update();
         this.snakes?.forEach((snake) => {
             if (snake.x >= snake.patrolRight) {
                 snake.setVelocityX(-60);
@@ -32,6 +47,25 @@ export default class JungleScene extends Phaser.Scene {
             } else if (snake.x <= snake.patrolLeft) {
                 snake.setVelocityX(60);
                 snake.setFlipX(false);
+            }
+        });
+    }
+        handleSnakeCollision() {
+        if (this.snakeHitCooldown || this.healthSystem.isDead) {
+            return;
+        }
+
+        this.healthSystem.takeNormalDamage();
+        this.snakeHitCooldown = true;
+        this.player.setTint(0xff5555);
+
+        console.log("Snake hit! Health:", this.healthSystem.getHearts());
+
+        this.time.delayedCall(1000, () => {
+            this.snakeHitCooldown = false;
+
+            if (this.player?.active) {
+                this.player.clearTint();
             }
         });
     }
@@ -107,6 +141,12 @@ export default class JungleScene extends Phaser.Scene {
 
         snake.generateTexture("snake", 48, 24);
         snake.destroy();
+        const player = this.make.graphics({ x: 0, y: 0, add: false });
+        player.fillStyle(0x22aa44);
+        player.fillRect(0, 0, 32, 48);
+
+        player.generateTexture("player", 32, 48);
+        player.destroy();
 
     }
 
