@@ -1,43 +1,51 @@
+
 import { useEffect, useRef } from "react";
 import Phaser from "phaser";
-import PlayerTestScene from "./game/scenes/PlayerTestScene";
+import JungleScene from "./game/scenes/JungleScene";
+import "./App.css";
+
 function App() {
-  const gameRef = useRef(null);
 
-  useEffect(() => {
-    const config = {
-      type: Phaser.AUTO,
+    const gameRef = useRef(null);
 
-      width: 800,
-      height: 600,
+    useEffect(() => {
 
-      parent: gameRef.current,
+        const config = {
+            type: Phaser.AUTO,
 
-      backgroundColor: "#87CEEB",
+            width: 1280,
+            height: 720,
 
-      physics: {
-        default: "arcade",
+            parent: gameRef.current,
 
-        arcade: {
-          gravity: {
-            y: 1200,
-          },
+            pixelArt: true,
+            roundPixels: true,
 
-          debug: false,
-        },
-      },
+            physics: {
+                default: "arcade",
+                arcade: {
+                    gravity: { y: 900 },
+                    debug: false
+                }
+            },
 
-      scene: [PlayerTestScene],
-    };
+            scene: [JungleScene]
+        };
 
-    const game = new Phaser.Game(config);
+        const game = new Phaser.Game(config);
 
-    return () => {
-      game.destroy(true);
-    };
-  }, []);
+        return () => {
+            game.destroy(true);
+        };
 
-  return <div ref={gameRef}></div>;
+    }, []);
+
+    return (
+        <div className="game-container">
+            <div ref={gameRef}></div>
+        </div>
+    );
+
 }
 
 export default App;
