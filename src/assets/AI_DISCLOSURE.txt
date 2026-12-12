@@ -1,0 +1,17 @@
+Arcane Mage — Free Pixel Art Character — AI disclosure
+
+What was AI-generated
+  The character design and every animation row were generated with AI image tools from our own prompts
+  (one image per animation, on a flat key-colour background).
+
+What we did by hand / with our own pipeline
+  - designed the character and approved a reference image before any animation was made
+  - removed the background with our own chroma key (no edge erosion, no smoothing of the art)
+  - cut the frames, checked the frame count of every row, aligned all frames on one foot line and one anchor
+  - brought every animation to one character size, checked for clipping, jumps and haze automatically
+  - watched every animation and regenerated rows whose movement or design did not hold up
+  - packed strips, sheets + JSON, GIF previews and MANIFEST.csv
+
+What that means for you
+  The art has a pixel-art look, but it is not drawn on a strict low-resolution pixel grid like hand-made
+  32×32 sprites. The license (LICENSE.txt) is the same as for any of our packs.
