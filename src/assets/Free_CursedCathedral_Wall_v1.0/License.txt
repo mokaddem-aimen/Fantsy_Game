@@ -1,0 +1,47 @@
+Free Cursed Cathedral Wall – Gothic Pixel Art Parallax Layer
+Version 1.0
+Created by KATO
+https://gemesyokudougmailcom.itch.io/
+
+------------------------------------------------------------
+LICENSE
+------------------------------------------------------------
+
+This layer is free to use.
+
+YOU CAN:
+- Use it in personal and commercial projects
+- Edit, recolor, crop, resize, or combine it with other assets
+
+YOU CANNOT:
+- Resell or redistribute the asset itself, edited or unedited
+- Upload it to any asset store or free download site
+- Claim it as your own original artwork
+- Use it to train AI models
+
+CREDIT:
+Not required, but always appreciated.
+Example: "Background art by KATO (gemesyokudougmailcom.itch.io)"
+
+------------------------------------------------------------
+AI DISCLOSURE
+------------------------------------------------------------
+
+The base art was created with AI tools, then cut into layers,
+completed, made seamless, color-adjusted and cleaned up by hand.
+
+------------------------------------------------------------
+CONTENTS
+------------------------------------------------------------
+
+800x200/01_wall.png     Pixel art version
+2400x600/01_wall.png    HD version
+
+Stone wall with torches. Walkable foreground layer.
+Loops seamlessly horizontally. Transparent background.
+
+------------------------------------------------------------
+
+Want the full scene? Cursed Cathedral (5 layers + 2 fog layers:
+wall, ruins & graveyard, cathedral, far spires, sky & moon):
+https://gemesyokudougmailcom.itch.io/cursed-cathedral-gothic-parallax-background

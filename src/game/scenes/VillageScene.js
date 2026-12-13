@@ -27,7 +27,7 @@ export default class VillageScene extends Phaser.Scene {
     this.cameras.main.setBackgroundColor('#94c8df');
     this.createBackdrop();
     this.createPlatforms();
-    this.createExit();
+    this.createExits();
     this.enableCameraDrag();
 
     // Member 1 owns the shared Player class. The scene accepts it when integration is ready.
@@ -40,8 +40,15 @@ export default class VillageScene extends Phaser.Scene {
       this.physics.add.collider(this.player, this.platforms);
       this.physics.add.overlap(
         this.player,
-        this.exit,
+        this.plainsExit,
         () => this.requestAreaTransition(),
+        undefined,
+        this,
+      );
+      this.physics.add.overlap(
+        this.player,
+        this.castleExit,
+        () => this.requestAreaTransition('DungeonGateScene'),
         undefined,
         this,
       );
@@ -62,8 +69,8 @@ export default class VillageScene extends Phaser.Scene {
   update() {
     this.player?.update?.();
 
-    if (!this.player && this.exit && this.cameras.main.scrollX + this.cameras.main.width >= this.exit.x) {
-      this.requestAreaTransition();
+    if (!this.player && this.castleExit && this.cameras.main.scrollX + this.cameras.main.width >= this.castleExit.x) {
+      this.requestAreaTransition('DungeonGateScene');
     }
   }
 
@@ -124,13 +131,27 @@ export default class VillageScene extends Phaser.Scene {
     this.platforms.add(floor);
   }
 
-  createExit() {
-    this.exit = this.add.zone(WORLD_WIDTH - 70, 620, 80, 148);
-    this.physics.add.existing(this.exit, true);
-    this.add.rectangle(WORLD_WIDTH - 70, 620, 10, 140, 0xedd28a)
+  createExits() {
+    this.plainsExit = this.add.zone(40, 620, 60, 148);
+    this.physics.add.existing(this.plainsExit, true);
+    this.castleExit = this.add.zone(WORLD_WIDTH - 70, 620, 80, 148);
+    this.physics.add.existing(this.castleExit, true);
+
+    this.add.rectangle(40, 620, 10, 140, 0xedd28a)
       .setAlpha(0.45)
       .setDepth(2);
-    this.add.text(WORLD_WIDTH - 250, 526, 'BACK TO GREEN PLAINS →', {
+    this.add.text(10, 526, '← GREEN PLAINS', {
+      fontFamily: 'monospace',
+      fontSize: '10px',
+      color: '#fff1c8',
+      stroke: '#344e35',
+      strokeThickness: 3,
+    }).setDepth(3);
+
+    this.add.rectangle(WORLD_WIDTH - 70, 620, 10, 140, 0xc8a4ff)
+      .setAlpha(0.5)
+      .setDepth(2);
+    this.add.text(WORLD_WIDTH - 290, 526, 'TO THE DUNGEON GATE →', {
       fontFamily: 'monospace',
       fontSize: '10px',
       color: '#fff1c8',
@@ -139,20 +160,20 @@ export default class VillageScene extends Phaser.Scene {
     }).setDepth(3);
   }
 
-  requestAreaTransition() {
+  requestAreaTransition(target = 'GreenPlainsScene') {
     if (this.areaTransitionStarted) return;
     this.areaTransitionStarted = true;
 
     this.events.emit('area-transition-request', {
       from: this.scene.key,
-      to: 'GreenPlainsScene',
+      to: target,
     });
 
     const handler = this.registry.get('areaTransitionHandler');
     if (typeof handler === 'function') {
-      handler('GreenPlainsScene');
+      handler(target);
     } else {
-      this.scene.start('GreenPlainsScene');
+      this.scene.start(target);
     }
   }
 

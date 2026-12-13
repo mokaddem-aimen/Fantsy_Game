@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import Phaser from 'phaser';
 import GreenPlainsScene from './game/scenes/GreenPlainsScene.js';
 import VillageScene from './game/scenes/VillageScene.js';
+import DungeonGateScene from './game/scenes/DungeonGateScene.js';
+import CastlePlatformScene from './game/scenes/CastlePlatformScene.js';
+import DarkCastleScene from './game/scenes/DarkCastleScene.js';
 import OrangeGrove from './OrangeGrove.jsx';
 
 export default function App() {
@@ -22,7 +25,7 @@ export default function App() {
         arcade: { gravity: { y: 900 }, debug: false },
       },
       scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-      scene: [GreenPlainsScene, VillageScene],
+      scene: [GreenPlainsScene, VillageScene, DungeonGateScene, CastlePlatformScene, DarkCastleScene],
     });
     return () => game.destroy(true);
   }, [showPlains]);

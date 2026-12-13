@@ -1,11 +1,22 @@
 import Player from "../entities/Player";
 import HealthSystem from "../systems/HealthSystem";
 import Phaser from "phaser";
+import forestBackUrl from '../../assets/Magical Road Files/Layers/back.png';
+import forestMiddleUrl from '../../assets/Magical Road Files/Layers/middle.png';
+import forestTilesUrl from '../../assets/Magical Road Files/Layers/tileset.png';
+import forestTreeUrl from '../../assets/Magical Road Files/Layers/tree.png';
 
 export default class JungleScene extends Phaser.Scene {
 
     constructor() {
         super("JungleScene");
+    }
+
+    preload() {
+        this.load.image('forest-back', forestBackUrl);
+        this.load.image('forest-middle', forestMiddleUrl);
+        this.load.image('forest-tiles', forestTilesUrl);
+        this.load.image('forest-tree', forestTreeUrl);
     }
 
     create() {
@@ -71,25 +82,6 @@ export default class JungleScene extends Phaser.Scene {
     }
     createTextures() {
 
-        const ground = this.make.graphics({ x: 0, y: 0, add: false });
-
-        ground.fillStyle(0x654321);
-        ground.fillRect(0, 0, 128, 48);
-
-        ground.fillStyle(0x287a36);
-        ground.fillRect(0, 0, 128, 12);
-
-        ground.fillStyle(0x42a047);
-        ground.fillRect(0, 0, 128, 4);
-
-        ground.fillStyle(0x4a301d);
-        ground.fillRect(8, 20, 12, 5);
-        ground.fillRect(55, 30, 18, 5);
-        ground.fillRect(95, 17, 10, 6);
-
-        ground.generateTexture("ground", 128, 48);
-        ground.destroy();
-
         const platform = this.make.graphics({ x: 0, y: 0, add: false });
 
         platform.fillStyle(0x76502d);
@@ -104,26 +96,6 @@ export default class JungleScene extends Phaser.Scene {
         platform.generateTexture("platform", 160, 24);
         platform.destroy();
 
-        const tree = this.make.graphics({ x: 0, y: 0, add: false });
-
-        tree.fillStyle(0x57351f);
-        tree.fillRect(39, 75, 22, 125);
-
-        tree.fillStyle(0x285b2d);
-        tree.fillRect(8, 35, 85, 65);
-
-        tree.fillStyle(0x367c38);
-        tree.fillRect(20, 15, 60, 65);
-
-        tree.fillStyle(0x479447);
-        tree.fillRect(35, 0, 35, 45);
-
-        tree.fillStyle(0x1b4728);
-        tree.fillRect(0, 60, 35, 35);
-        tree.fillRect(65, 50, 30, 40);
-
-        tree.generateTexture("tree", 100, 200);
-        tree.destroy();
                 const snake = this.make.graphics({ x: 0, y: 0, add: false });
 
         snake.fillStyle(0x2f8f3a);
@@ -151,45 +123,25 @@ export default class JungleScene extends Phaser.Scene {
     }
 
     createBackground() {
-
-        const bg = this.add.graphics();
-
-        bg.fillGradientStyle(
-            0x183c32,
-            0x183c32,
-            0x315f39,
-            0x315f39,
-            1
-        );
-
-        bg.fillRect(0, 0, this.worldWidth, 720);
-
-        // Distant jungle trees
-        for (let x = 0; x < this.worldWidth; x += 180) {
-
-            bg.fillStyle(0x214b31, 1);
-            bg.fillRect(x, 260, 100, 460);
-
-            bg.fillRect(x + 40, 190, 100, 530);
-
-            bg.fillStyle(0x30663a, 1);
-            bg.fillRect(x + 20, 230, 90, 80);
-
-        }
-
-        // Jungle floor decoration
-        bg.fillStyle(0x193c29, 1);
-        bg.fillRect(0, 650, this.worldWidth, 70);
-
+        this.add.tileSprite(0, 0, 1280, 720, 'forest-back')
+            .setOrigin(0, 0)
+            .setTileScale(3, 3)
+            .setScrollFactor(0)
+            .setDepth(-100);
+        this.add.tileSprite(0, 0, this.worldWidth, 720, 'forest-middle')
+            .setOrigin(0, 0)
+            .setTileScale(3, 3)
+            .setScrollFactor(0.18, 0)
+            .setDepth(-90);
     }
 
     createTrees() {
 
-        for (let x = 100; x < this.worldWidth; x += 450) {
+        for (let x = 120; x < this.worldWidth; x += 390) {
 
-            this.add.image(x, 520, "tree")
+            this.add.image(x, 675, 'forest-tree')
                 .setOrigin(0.5, 1)
-                .setDepth(1);
+                .setDepth(2);
 
         }
 
@@ -202,7 +154,7 @@ export default class JungleScene extends Phaser.Scene {
         // Main ground
         for (let x = 0; x < this.worldWidth; x += 128) {
 
-            this.platforms.create(x + 64, 696, "ground");
+            this.platforms.create(x + 64, 720, 'forest-tiles');
 
         }
 
